@@ -1,0 +1,16 @@
+/.git
+/.gitignore
+/node_modules
+/vendor
+/.env.local
+/.env.*.local
+/public/storage
+/storage/*.key
+/bootstrap/cache
+/.idea
+/.vscode
+/.editorconfig
+/docker-compose.override.yml
+/Dockerfile
+/nginx.conf
+/.dockerignore
