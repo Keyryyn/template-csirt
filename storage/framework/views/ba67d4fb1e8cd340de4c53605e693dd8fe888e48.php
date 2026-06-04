@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('container'); ?>
     <section class="home-intro">
         <div class="container">
