@@ -4,12 +4,14 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class WhiteListIpAddressessMiddleware
 {
 
     public $whitelistIps = [
-        '127.0.0.1'
+        '127.0.0.1',
+        '172.18.0.1'
     ];
 
     /**
@@ -21,7 +23,19 @@ class WhiteListIpAddressessMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!in_array($request->getClientIp(), $this->whitelistIps)) {
+        $clientIp = $request->getClientIp();
+        
+        Log::info('=== WhiteList IP Check ===');
+        Log::info('Client IP: ' . $clientIp);
+        Log::info('Whitelist IPs: ' . json_encode($this->whitelistIps));
+        Log::info('X-Forwarded-For Header: ' . ($request->header('X-Forwarded-For') ?? 'Not Set'));
+        Log::info('Server IP: ' . $request->server('SERVER_ADDR'));
+        Log::info('Remote Addr: ' . $request->server('REMOTE_ADDR'));
+        Log::info('IP Match Result: ' . (in_array($clientIp, $this->whitelistIps) ? 'ALLOWED' : 'BLOCKED'));
+        Log::info('========================');
+        
+        if (!in_array($clientIp, $this->whitelistIps)) {
+            Log::warning('Access denied for IP: ' . $clientIp);
             return redirect()->route('home');
         }
         return $next($request);

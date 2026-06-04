@@ -26,9 +26,18 @@ RUN set -eux; \
     pecl install redis && docker-php-ext-enable redis; \
     rm -rf /var/lib/apt/lists/* /tmp/pear;
 
-# Regenerate optimized autoload files and optionally run discovery if available
+# Install Composer and dependencies
+COPY composer.json composer.lock .env.example /app/
 RUN set -eux; \
-    composer dump-autoload --optimize --no-interaction --classmap-authoritative || true
+    curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer; \
+    composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts
+
+# Copy application source after dependencies are installed so Composer scripts can find artisan
+COPY . /app/
+
+# Regenerate optimized autoload files and run Composer/Laravel post-autoload scripts
+RUN set -eux; \
+    composer dump-autoload --optimize --no-interaction
 
 # Ensure runtime directories exist and set permissions
 RUN mkdir -p /app/storage /app/bootstrap/cache && \
