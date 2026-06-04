@@ -39,14 +39,14 @@ Route::get('/', function () {
 
     return view('home', [
         "includeHero" => true,
-        'footers' => Footer::latest()->get(),
-        'profils' => Profil::latest()->get(),
+        'footers' => Footer::latest()->limit(1)->get(),
+        'profils' => Profil::latest()->limit(1)->get(),
         'categories' => Category::all(),
-        'posts' => Post::where('published', true)->latest()->get(),
-        'files' => File::latest()->get(),
-        'keys' => Key::latest()->get(),
-        'propertiez'  => ImageProperty::where('property', 'Banner')->latest()->get(),
-        'properties' => ImageProperty::where('property', 'Logo')->latest()->get()
+        'posts' => Post::where('published', true)->latest()->limit(6)->get(),
+        'files' => File::latest()->limit(1)->get(),
+        'keys' => Key::latest()->limit(1)->get(),
+        'propertiez'  => ImageProperty::where('property', 'Banner')->latest()->limit(1)->get(),
+        'properties' => ImageProperty::where('property', 'Logo')->latest()->limit(1)->get()
     ]);
 })->name('home')->middleware(Spatie\Csp\AddCspHeaders::class);
 

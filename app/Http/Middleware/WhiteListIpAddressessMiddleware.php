@@ -11,7 +11,11 @@ class WhiteListIpAddressessMiddleware
 
     public $whitelistIps = [
         '127.0.0.1',
+<<<<<<< HEAD
         '172.18.0.1'
+=======
+        '172.21.0.1'
+>>>>>>> 6640bf0352ba743f49d665e6d1d9a6f053bf23d2
     ];
 
     /**
@@ -24,7 +28,11 @@ class WhiteListIpAddressessMiddleware
     public function handle(Request $request, Closure $next)
     {
         $clientIp = $request->getClientIp();
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 6640bf0352ba743f49d665e6d1d9a6f053bf23d2
         Log::info('=== WhiteList IP Check ===');
         Log::info('Client IP: ' . $clientIp);
         Log::info('Whitelist IPs: ' . json_encode($this->whitelistIps));
@@ -33,7 +41,11 @@ class WhiteListIpAddressessMiddleware
         Log::info('Remote Addr: ' . $request->server('REMOTE_ADDR'));
         Log::info('IP Match Result: ' . (in_array($clientIp, $this->whitelistIps) ? 'ALLOWED' : 'BLOCKED'));
         Log::info('========================');
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 6640bf0352ba743f49d665e6d1d9a6f053bf23d2
         if (!in_array($clientIp, $this->whitelistIps)) {
             Log::warning('Access denied for IP: ' . $clientIp);
             return redirect()->route('home');
